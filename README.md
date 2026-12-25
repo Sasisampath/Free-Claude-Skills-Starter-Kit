@@ -12,8 +12,10 @@ A mobile-first, editorial resource for **All That Jazz · Episode 01**. The page
 
 ## Quick start
 
+Requires Node.js 24.x.
+
 ```bash
-npm install
+npm ci
 npm run typecheck
 npm run build
 npm run dev
@@ -61,4 +63,11 @@ For richer experiences, add pages inside App Router and build-time generated sta
 
 ## Validation notes
 
-This workspace cannot reach npm's package registry, so dependencies were not installed and an actual `next build` / `tsc --noEmit` could not be run here. Source-level TypeScript/TSX parsing, ZIP content integrity, and a static HTML render were checked offline. The available Chromium instance blocks local URLs through its managed policy, so the provided screenshot previews were produced with an offline layout engine rather than a full browser run. **Run `npm install && npm run typecheck && npm run build` in a connected environment before public deployment.**
+See `VALIDATION.md` for the current production-build verification and the historical review limitations. Run `npm ci && npm run typecheck && npm run build` after any dependency or content change.
+
+
+## Vercel deployment settings
+
+Import this repository at the root after launch approval. Select Next.js, Node.js 24.x, `npm ci` for install, `npm run build` for build, and `out` for output. The checked-in `vercel.json`, `package-lock.json` and `.nvmrc` record these settings. No environment variables are needed. To inspect the production export locally, serve `out/` with a static server; do not use `next start`. Keep the HTML robots metadata, `robots.txt`, and Vercel `X-Robots-Tag` header until public indexing is approved.
+
+The PostCSS override pins a patched transitive build dependency; review it when upgrading Next.js and re-run the package audit and production build.
