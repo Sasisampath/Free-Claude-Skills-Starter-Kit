@@ -68,6 +68,6 @@ See `VALIDATION.md` for the current production-build verification and the histor
 
 ## Vercel deployment settings
 
-Import this repository at the root after launch approval. Select Next.js, Node.js 24.x, `npm ci` for install, `npm run build` for build, and `out` for output. The checked-in `vercel.json`, `package-lock.json` and `.nvmrc` record these settings. No environment variables are needed. To inspect the production export locally, serve `out/` with a static server; do not use `next start`. Keep the HTML robots metadata, `robots.txt`, and Vercel `X-Robots-Tag` header until public indexing is approved.
+Import this repository at the root after launch approval. Select Other (static site), Node.js 24.x, `npm ci` for install, `npm run build` for build, and `out` for output. The repository uses Next.js only as a static-site generator; selecting the Next.js Vercel preset together with `out` causes Vercel to look for an internal routes manifest in the static export. The `framework: null` override selects the Other preset. The checked-in `vercel.json`, `package-lock.json` and `.nvmrc` record these settings. No environment variables are needed. To inspect the production export locally, serve `out/` with a static server; do not use `next start`. Keep the HTML robots metadata, `robots.txt`, and Vercel `X-Robots-Tag` header until public indexing is approved.
 
 The PostCSS override pins a patched transitive build dependency; review it when upgrading Next.js and re-run the package audit and production build.

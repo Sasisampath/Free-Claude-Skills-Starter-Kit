@@ -1,3 +1,9 @@
+# Vercel deployment correction — 25 December 2026
+
+The Vercel deployment of commit `992b8dd` compiled, type-checked, generated and exported all pages successfully, but failed during packaging with `NEXT_NO_ROUTES_MANIFEST`. The Next.js framework preset expected `out/routes-manifest.json`, a server-build manifest that is not part of a static export. Set `framework: null` (Other) in `vercel.json`, retaining the successful build command and `out` directory. The website code, locked dependencies, downloads, and review indexing restrictions are unchanged. A fresh Vercel deployment is required to validate the corrected packaging.
+
+---
+
 # Production build validation — 25 December 2026
 
 **Status: PASS (local production export). No deployment initiated.**
@@ -9,7 +15,7 @@ This supersedes the environment-limited build statements in the historical revie
 - A clean `npm ci` from the checked-in lockfile succeeded; `npm run typecheck` passed; `NEXT_TELEMETRY_DISABLED=1 npm run build` exited 0.
 - Next.js compiled without build/compiler warnings and generated the static homepage and 404 into `out/`. First Load JS reported by Next: 112 kB.
 - `npm audit --omit=dev` reported 0 known vulnerabilities at verification time. The patched PostCSS override addresses the prior transitive audit findings.
-- Vercel settings: Next.js preset, Node 24.x, `npm ci`, `npm run build`, output `out`. No environment variables required.
+- Vercel settings: Other (static-site) preset, Node 24.x, `npm ci`, `npm run build`, output `out`. No environment variables required.
 
 ## Actual compiled-export browser smoke test
 - Served the real `out/` directory by local HTTP (no preview HTML substituted) and exercised it using headless Chromium.
