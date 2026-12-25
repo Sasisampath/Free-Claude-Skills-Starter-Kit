@@ -1,0 +1,3 @@
+interface:
+  display_name: "Weekly Reporting"
+  short_description: "Create a factual weekly business update from user-provided metrics and work note"

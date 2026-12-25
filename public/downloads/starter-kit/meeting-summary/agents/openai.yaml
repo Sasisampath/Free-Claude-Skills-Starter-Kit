@@ -1,0 +1,3 @@
+interface:
+  display_name: "Meeting Summary"
+  short_description: "Turn user-provided meeting transcripts or notes into accurate summaries, decisio"
